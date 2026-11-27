@@ -2,210 +2,170 @@
 
 # 🛍️ Trendora
 
-**A full-stack e-commerce platform with a customer storefront, REST API and admin dashboard.**
+**A full-stack e-commerce clothing store with a customer storefront and a separate admin panel.**
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-black?style=for-the-badge&logo=vercel)](https://trendora-fqq3.vercel.app/)
-![Status](https://img.shields.io/badge/status-active-brightgreen?style=for-the-badge)
-![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)
-
-[Live Demo](https://trendora-fqq3.vercel.app/) · [Report a Bug](https://github.com/Faizan0916/Trendora/issues) · [Request a Feature](https://github.com/Faizan0916/Trendora/issues)
+[Live Demo](https://trendora-faiz-x1.vercel.app) · [Admin Panel]([your admin link]) · [Report a Bug](https://github.com/Faizan0916/Trendora/issues)
 
 </div>
 
 ---
 
-## 📖 About
-
-**Trendora** is a modern online shopping experience split into three independent apps:
-
-| App | Purpose |
-| --- | --- |
-| `frontend/` | Customer-facing storefront: browse products, cart, checkout |
-| `admin/` | Admin dashboard: manage products, orders and users |
-| `backend/` | REST API, authentication and database layer |
-
-Built as a hands-on, real-world project to practise full-stack architecture, API design and deployment.
-
 ## 📸 Screenshots
 
-> Add screenshots here (store them in a `docs/` or `assets/` folder).
+| Home | Collection |
+|------|------------|
+| ![Home](screenshots/home.png) | ![Collection](screenshots/collection.png) |
 
-| Home | Product Page |
-| --- | --- |
-| ![Home](docs/home.png) | ![Product](docs/product.png) |
+| Product | Admin Panel |
+|---------|-------------|
+| ![Product](screenshots/product.png) | ![Admin](screenshots/admin.png) |
 
-| Cart / Checkout | Admin Dashboard |
-| --- | --- |
-| ![Cart](docs/cart.png) | ![Admin](docs/admin.png) |
+> Create a `screenshots` folder in the repo and upload your images with these names.
+
+---
 
 ## ✨ Features
 
-**Storefront**
-- 🔐 User registration and login (JWT authentication)
-- 🛒 Cart with add / remove / update quantity
-- 🔎 Product browsing, categories and search
-- 📦 Order placement and order history
-- 📱 Fully responsive design
-- 📨 Contact page
+### Customer Store
+- Browse products with category filters (Men, Women, Kids) and type filters (Topwear, Bottomwear, Winterwear)
+- Search products and sort by price
+- Product pages with image gallery and size selection
+- Shopping cart with live total
+- User sign-up and login
+- Checkout with [Cash on Delivery / Stripe (test mode) / Razorpay]
+- Order history and tracking
+- Responsive design for mobile and desktop
 
-**Admin Panel**
-- ➕ Add, edit and delete products
-- 🖼️ Product image upload
-- 📋 View and manage orders
-- 👥 User management
+### Admin Panel
+- Secure admin login
+- Add new products with images, price, category and sizes
+- View and delete products
+- View all orders and update their status
 
-## 🧰 Tech Stack
+---
 
-> Update this table so it matches exactly what the project uses.
+## 🛠️ Tech Stack
 
-| Layer | Technologies |
-| --- | --- |
-| Frontend | React, Vite, Tailwind CSS / CSS |
-| Admin | React, Vite |
-| Backend | Node.js, Express.js |
+| Area | Technologies |
+|------|--------------|
+| Frontend | React, Vite, Tailwind CSS, React Router |
+| Backend | Node.js, Express |
 | Database | MongoDB (Mongoose) |
-| Auth | JSON Web Tokens (JWT), bcrypt |
-| Deployment | Vercel |
+| Authentication | JWT |
+| Image Storage | [Cloudinary] |
+| Payments | [Stripe / Razorpay, test mode] |
+| Deployment | Vercel (frontend), [Render / Railway] (backend) |
 
-## 📂 Project Structure
+---
 
-```text
-Trendora/
-├── admin/        # Admin dashboard (React)
-├── backend/      # Express API, models, routes, controllers
-├── frontend/     # Customer storefront (React)
-└── .gitignore
+## 📁 Project Structure
+
 ```
+Trendora/
+├── frontend/   # Customer storefront (React + Vite)
+├── admin/      # Admin dashboard (React + Vite)
+└── backend/    # REST API (Node + Express + MongoDB)
+```
+
+---
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-
-- [Node.js](https://nodejs.org/) v18 or higher
-- npm (or yarn)
-- A MongoDB database (local or [MongoDB Atlas](https://www.mongodb.com/atlas))
+- Node.js 18 or newer
+- A MongoDB database (local or MongoDB Atlas)
 
 ### 1. Clone the repository
-
 ```bash
 git clone https://github.com/Faizan0916/Trendora.git
 cd Trendora
 ```
 
 ### 2. Set up the backend
-
 ```bash
 cd backend
 npm install
 ```
-
-Create a `.env` file inside `backend/`:
-
+Create a `.env` file in `backend/`:
 ```env
 PORT=4000
 MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
-# Add any other keys you use (Cloudinary, payment gateway, etc.)
+JWT_SECRET=your_secret_key
+ADMIN_EMAIL=your_admin_email
+ADMIN_PASSWORD=your_admin_password
+# Add your image storage and payment keys here
 ```
-
 Start the server:
-
 ```bash
-npm run dev
+npm run server
 ```
 
 ### 3. Set up the frontend
-
 ```bash
 cd ../frontend
 npm install
 ```
-
-Create a `.env` file inside `frontend/`:
-
+Create a `.env` file in `frontend/`:
 ```env
 VITE_BACKEND_URL=http://localhost:4000
 ```
-
+Start the app:
 ```bash
 npm run dev
 ```
 
 ### 4. Set up the admin panel
-
 ```bash
 cd ../admin
 npm install
 ```
-
-Create a `.env` file inside `admin/`:
-
+Create a `.env` file in `admin/`:
 ```env
 VITE_BACKEND_URL=http://localhost:4000
 ```
-
+Start it:
 ```bash
 npm run dev
 ```
 
-| App | Default URL |
-| --- | --- |
-| Backend API | http://localhost:4000 |
-| Frontend | http://localhost:5173 |
-| Admin | http://localhost:5174 |
-
-## 🔌 API Overview
-
-> Adjust the routes to match your backend.
-
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| `POST` | `/api/user/register` | Register a new user |
-| `POST` | `/api/user/login` | Log in and receive a token |
-| `GET` | `/api/product/list` | Get all products |
-| `POST` | `/api/product/add` | Add a product (admin) |
-| `POST` | `/api/cart/add` | Add item to cart |
-| `POST` | `/api/order/place` | Place an order |
-
-## ☁️ Deployment
-
-- **Frontend / Admin:** deployed on [Vercel](https://vercel.com/). Set `VITE_BACKEND_URL` to your production API URL in the project's environment variables.
-- **Backend:** deploy on Vercel, Render or Railway, and set the same variables as in your local `.env`.
-
-## 🗺️ Roadmap
-
-- [ ] Online payment integration
-- [ ] Product reviews and ratings
-- [ ] Wishlist
-- [ ] Order tracking and email notifications
-- [ ] Unit and integration tests
-
-## 🤝 Contributing
-
-Contributions, issues and feature requests are welcome.
-
-1. Fork the project
-2. Create your branch: `git checkout -b feature/amazing-feature`
-3. Commit your changes: `git commit -m "Add amazing feature"`
-4. Push to the branch: `git push origin feature/amazing-feature`
-5. Open a Pull Request
-
-## 📄 License
-
-Distributed under the MIT License. See `LICENSE` for details.
-
-## 👨‍💻 Author
-
-**Faizan Ahmad Ansari**
-CSE (Data Science) student at Jamia Millia Islamia
-
-- GitHub: [@Faizan0916](https://github.com/Faizan0916)
-- Portfolio: [faizanahmadansari.dev](https://faizanahmadansari.dev)
+> Your scripts might be named differently. Check `package.json` in each folder.
 
 ---
 
-<div align="center">
+## 🔐 Environment Variables
 
-⭐ If you like this project, give it a star!
+Never commit `.env` files. They are already listed in `.gitignore`.
 
-</div>
+---
+
+## 🧠 What I Learned
+
+- Building a full-stack app with separate storefront, admin and API
+- Managing state in React with Context API
+- Debugging real issues, such as filters that returned blank results because of missing `useEffect` dependencies and mismatched data values
+- Connecting a frontend to a REST API and deploying to production
+
+---
+
+## 🔮 Future Improvements
+
+- Product reviews and ratings
+- Wishlist
+- Discount codes and newsletter integration
+- Email notifications for orders
+
+---
+
+## 🤝 Contributing
+
+Suggestions and feedback are welcome. Open an issue or submit a pull request.
+
+---
+
+## 👤 Author
+
+**Faizan Ahmad Ansari**
+- GitHub: [@Faizan0916](https://github.com/Faizan0916)
+- LinkedIn: [your LinkedIn link]
+
+⭐ If you like this project, please give it a star!
